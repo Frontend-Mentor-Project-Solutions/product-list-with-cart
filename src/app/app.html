@@ -1,8 +1,8 @@
-<main>
+<main class="sidebar">
   <section>
     <h1>Desserts</h1>
 
-    <ul>
+    <ul role="list" class="product-grid">
       @for (item of products; track $index) {
         <li>
           <img [src]="item.image" [alt]="item.imageAlt" />

@@ -1,0 +1,38 @@
+@import url('https://cdn.jsdelivr.net/gh/Frontend-Mentor-Project-Solutions/fm-primitives@v2.0.0/packages/resets/base-reset.css');
+
+/* 
+h1: 40px (main title, modal title)
+h2: 24px
+h3: 16px
+p: 14px
+
+
+*/
+
+body {
+  font-family: 'Red Hat Text', sans-serif;
+  font-size: var(--fs-body);
+}
+
+h1,
+h2,
+.h1,
+.h2 {
+  font-weight: 700;
+}
+
+h1,
+.h1 {
+  font-size: var(--fs-heading-1);
+}
+
+h2,
+.h2 {
+  font-size: var(--fs-heading-2);
+}
+
+h3,
+.h3 {
+  font-size: var(--fs-heading-3);
+  font-weight: 600;
+}
