@@ -1,11 +1,15 @@
-import { Component } from '@angular/core';
-import products from './data.json';
+import { Component, inject } from '@angular/core';
+import { ProductCard } from './product-card/product-card';
+import { Cart } from './cart/cart';
+import { Store } from './store';
 
 @Component({
   selector: 'app-root',
+  imports: [ProductCard, Cart],
+  providers: [Store],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  products = products;
+  products = inject(Store).products;
 }

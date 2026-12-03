@@ -1,0 +1,7 @@
+<li>
+  <img [src]="item.image" [alt]="item.imageAlt" />
+  <p>{{ item.category }}</p>
+  <p class="h3">{{ item.name }}</p>
+  <p class="h3">{{ item.price }}</p>
+  <button (click)="cart.addToCart(item)">Add to Cart</button>
+</li>

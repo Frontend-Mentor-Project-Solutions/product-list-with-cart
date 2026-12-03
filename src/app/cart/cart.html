@@ -1,0 +1,8 @@
+<section>
+  <h2>Your Cart (0)</h2>
+  <ul>
+    @for (item of cart.cartList(); track item.id) {
+      <li>{{ item.name }} - {{ item.quantity }}</li>
+    }
+  </ul>
+</section>

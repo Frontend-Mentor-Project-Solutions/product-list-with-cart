@@ -3,19 +3,11 @@
     <h1>Desserts</h1>
 
     <ul role="list" class="product-grid">
-      @for (item of products; track $index) {
-        <li>
-          <img [src]="item.image" [alt]="item.imageAlt" />
-          <p>{{ item.category }}</p>
-          <p>{{ item.name }}</p>
-          <p>{{ item.price }}</p>
-          <button>Add to Cart</button>
-        </li>
+      @for (item of products(); track item.id) {
+        <app-product-card [item]="item"></app-product-card>
       }
     </ul>
   </section>
 
-  <section>
-    <h2>Your Cart (0)</h2>
-  </section>
+  <app-cart></app-cart>
 </main>
