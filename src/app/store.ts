@@ -6,21 +6,21 @@ import productsJSON from './data.json';
   providedIn: 'root',
 })
 export class Store {
-  products = signal<Product[]>(productsJSON);
-  cartItems = signal(new Map<number, Product>());
-  cartList = computed(() => Array.from(this.cartItems().values()));
+  products = signal(new Map<number, Product>(productsJSON.map((product) => [product.id, product])));
 
-  setQuantity(product: Product, qty: number) {
-    this.cartItems.update((items) => {
-      const updatedCart = new Map(items);
+  productList = computed(() => Array.from(this.products().values()));
+  cartList = computed(() => this.productList().filter((product) => product.quantity > 0));
 
-      if (qty <= 0) {
-        updatedCart.delete(product.id);
-      } else {
-        updatedCart.set(product.id, { ...product, quantity: qty });
-      }
+  setQuantity(product: Product, quantity: number) {
+    this.products.update((products) => {
+      const updatedProducts = new Map(products);
 
-      return updatedCart;
+      updatedProducts.set(product.id, {
+        ...product,
+        quantity: Math.max(0, quantity),
+      });
+
+      return updatedProducts;
     });
   }
 
@@ -41,6 +41,6 @@ export class Store {
   }
 
   getQuantity(product: Product) {
-    return this.cartItems().get(product.id)?.quantity ?? 0;
+    return this.products().get(product.id)?.quantity ?? 0;
   }
 }

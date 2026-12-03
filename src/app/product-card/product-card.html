@@ -3,5 +3,9 @@
   <p>{{ item.category }}</p>
   <p class="h3">{{ item.name }}</p>
   <p class="h3">{{ item.price }}</p>
-  <button (click)="cart.addToCart(item)">Add to Cart</button>
+  @if (cart.getQuantity(item) > 0) {
+    <app-quantity-stepper [item]="item"></app-quantity-stepper>
+  } @else {
+    <button (click)="cart.addToCart(item)">Add to Cart</button>
+  }
 </li>

@@ -11,5 +11,5 @@ import { Store } from './store';
   styleUrl: './app.css',
 })
 export class App {
-  products = inject(Store).products;
+  products = inject(Store).productList;
 }
