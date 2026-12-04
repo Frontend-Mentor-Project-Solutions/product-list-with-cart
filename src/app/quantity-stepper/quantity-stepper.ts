@@ -10,4 +10,10 @@ export class QuantityStepper {
   productStore = inject(Store);
 
   @Input() item!: Product;
+
+  updateQuantity(value: number) {
+    if (Number.isFinite(value) && value > 0 && Number.isInteger(value)) {
+      this.productStore.setQuantity(this.item, value);
+    }
+  }
 }

@@ -1,3 +1,13 @@
-<button data-action="decrement" (click)="productStore.decrementQuantity(item)">−</button>
-<input type="number" name="quantity" min="0" step="1" inputmode="numeric" />
-<button data-action="increment" (click)="productStore.incrementQuantity(item)">+</button>
+<div class="">
+  <button data-action="decrement" (click)="productStore.decrementQuantity(item)">−</button>
+  <input
+    type="number"
+    name="quantity"
+    min="1"
+    step="1"
+    inputmode="numeric"
+    [value]="productStore.getQuantity(item)"
+    (input)="updateQuantity($event.target.valueAsNumber)"
+  />
+  <button data-action="increment" (click)="productStore.incrementQuantity(item)">+</button>
+</div>
