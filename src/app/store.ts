@@ -11,6 +11,17 @@ export class Store {
   productList = computed(() => Array.from(this.products().values()));
   cartList = computed(() => this.productList().filter((product) => product.quantity > 0));
 
+  quantityTotal = computed(() =>
+    this.cartList().reduce((quantitySum, product) => quantitySum + product.quantity, 0),
+  );
+
+  priceTotal = computed(() =>
+    this.cartList().reduce((priceSum, product) => {
+      const subTotal = product.price * product.quantity;
+      return priceSum + subTotal;
+    }, 0),
+  );
+
   setQuantity(product: Product, quantity: number) {
     this.products.update((products) => {
       const updatedProducts = new Map(products);

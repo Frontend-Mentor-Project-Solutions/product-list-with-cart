@@ -2,7 +2,7 @@
   <button data-action="decrement" (click)="productStore.decrementQuantity(item)">−</button>
 
   <span>
-    {{ productStore.getQuantity(item) }}
+    {{ item.quantity }}
   </span>
   <button data-action="increment" (click)="productStore.incrementQuantity(item)">+</button>
 </div>
